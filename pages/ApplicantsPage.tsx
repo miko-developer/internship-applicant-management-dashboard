@@ -1,0 +1,7 @@
+import { Users } from 'lucide-react'
+import { useState } from 'react'
+import { ApplicantDrawer } from '../features/applicants/ApplicantDrawer'
+import { ApplicantsTable } from '../features/applicants/ApplicantsTable'
+import { useApplicants } from '../features/applicants/use-applicants'
+import type { Applicant } from '../types'
+export function ApplicantsPage() { const [page, setPage] = useState(1); const [search, setSearch] = useState(''); const [status, setStatus] = useState(''); const [sort, setSort] = useState('newest'); const [selected, setSelected] = useState<Applicant | null>(null); const query = useApplicants({ page, limit: 10, search: search || undefined, status: status || undefined, sort }); return <div className="page"><header className="page-heading"><div><span className="eyebrow">Talent pipeline</span><h1>Applicants</h1><p>Review and guide every candidate with confidence.</p></div><div className="heading-stat"><Users size={18}/><strong>{query.data?.total ?? '—'}</strong><span>Total applicants</span></div></header><ApplicantsTable applicants={query.data?.items ?? []} total={query.data?.total ?? 0} isLoading={query.isLoading} isError={query.isError} onRetry={() => query.refetch()} page={page} onPage={setPage} search={search} onSearch={(value) => { setSearch(value); setPage(1) }} status={status} onStatus={(value) => { setStatus(value); setPage(1) }} sort={sort} onSort={setSort} onSelect={setSelected}/><ApplicantDrawer applicant={selected} onClose={() => setSelected(null)}/></div> }
